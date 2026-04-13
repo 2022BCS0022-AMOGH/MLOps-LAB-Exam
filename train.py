@@ -5,7 +5,7 @@ import pandas as pd
 
 from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
-from sklearn.dummy import DummyClassifier
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import mean_squared_error
 
 
@@ -42,9 +42,9 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 
 # ----------------------------
-# 5. Dummy Model (Most Frequent)
+# 5. Logistic Regression Model
 # ----------------------------
-model = DummyClassifier(strategy="most_frequent")
+model = LogisticRegression(max_iter=200)
 model.fit(X_train, y_train)
 
 
@@ -73,4 +73,4 @@ with open("model.pkl", "wb") as f:
 # ----------------------------
 # 9. Console Output
 # ----------------------------
-print(f"Dummy Model Training Complete. MSE: {mse}")
+print(f"Logistic Regression Training Complete. MSE: {mse}")
